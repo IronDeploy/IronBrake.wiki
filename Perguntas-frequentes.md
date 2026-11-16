@@ -1,7 +1,7 @@
 # Perguntas frequentes
 
 ## O `iron doctor` diz que o hook não está vendo os comandos (teste 7)
-Se você instalou o hook com o agente aberto, **reinicie a sessão**. Se continuar, confira se o modo do agente carrega hooks (o Kiro v3 com `--no-interactive` não carrega), no Codex se o hook foi confiado em `/hooks` e no Copilot se a pasta está confiada. Nos outros agentes o número do teste muda: rode `iron doctor --agent=NOME` e leia o item que falhou.
+Se você instalou o hook com o agente aberto, **reinicie a sessão**. Se continuar, confira se o modo do agente carrega hooks (uma versão antiga do Kiro v3 com `--no-interactive` não carregava; atualize o Kiro), no Kiro IDE se a pasta foi confiada, no Codex se o hook foi confiado em `/hooks` e no Copilot se a pasta está confiada. Nos outros agentes o número do teste muda: rode `iron doctor --agent=NOME` e leia o item que falhou.
 
 ## O Codex instalou, mas nada é bloqueado
 O hook de projeto só roda depois de confiado, por hash. Abra o Codex na pasta, confie no hook em `/hooks` e rode `iron doctor --agent=codex`. Se o arquivo mudar, é preciso confiar de novo.

@@ -47,7 +47,7 @@ Mostra, por agente (Claude Code, Kiro, Antigravity, Codex, Copilot e Cursor), se
 
 ## iron watch
 
-O hook decide antes do comando, mas não sabe se **deixou de rodar** (agente que o ignora, configuração errada, ou um modo em que ele não carrega, como o Kiro v3 com `--no-interactive` ou um hook do Codex ainda não confiado). O `iron watch` lê o transcript do agente e o log e avisa quando um comando rodou **sem nenhuma decisão**.
+O hook decide antes do comando, mas não sabe se **deixou de rodar** (agente que o ignora, configuração errada, ou um modo em que ele não carrega, como o `copilot -p` numa pasta não confiada, um hook do Codex ainda não confiado ou uma versão antiga do Kiro v3 com `--no-interactive`). O `iron watch` lê o transcript do agente e o log e avisa quando um comando rodou **sem nenhuma decisão**.
 
 ```bash
 iron watch                       # acompanha esta pasta e avisa na hora (--notify para notificação)

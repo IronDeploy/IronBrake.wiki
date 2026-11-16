@@ -4,14 +4,13 @@ Um agente só é listado como **suportado** depois de verificado com o agente re
 
 | Agente | Instalar | Estado |
 |---|---|---|
-| Claude Code | `iron init` | suportado |
-| Kiro CLI (engines v2 e v3, interativo; v2 também não interativo) | `iron init --agent=kiro` | suportado, verificado com o Kiro CLI 2.26.1 em 2026-10-01 |
-| Antigravity CLI (`agy`), interativo e `-p` | `iron init --agent=antigravity` | suportado, verificado com a versão 1.2.14 em 2026-10-01 |
+| Claude Code | `iron init` | suportado, verificado com a versão 2.1.306 em 2026-11-16 (macOS) e com a 2.1.288 no Windows em 2026-10-02 |
+| Kiro CLI (engines v2 e v3), interativo e não interativo | `iron init --agent=kiro` | suportado, verificado com o Kiro CLI 2.26.1 em 2026-10-01 (v2 interativo e não interativo, v3 interativo) e com o 2.37.1 e o 3.3.0 em 2026-11-16 (v3 não interativo, com a janela de confirmação) |
+| Kiro IDE | `iron init --agent=kiro` (o mesmo `.kiro/hooks`) | suportado, verificado com a versão 1.4.178 em 2026-11-16 (macOS), **depois de você confiar na pasta** (sem confiar, o IDE nem executa comandos) |
+| Antigravity CLI (`agy`), interativo e `-p` | `iron init --agent=antigravity` | suportado, verificado com a versão 1.2.14 em 2026-10-01 (interativo e `-p`) e com a 1.5.9 em 2026-11-16 (`-p`) |
 | Codex CLI, chat e `codex exec` | `iron init --agent=codex` | suportado, verificado com a versão 0.159.3 em 2026-10-01, **depois de você confiar no hook** |
 | Copilot CLI, interativo e `-p` | `iron init --agent=copilot` | suportado, verificado com a versão 1.0.112 em 2026-11-15 (macOS), **depois de você confiar na pasta** |
 | Cursor (app e `cursor-agent`) | `iron init --agent=cursor` | suportado, verificado com o Cursor 3.30.14 e o `cursor-agent` 2026.11.13 em 2026-11-16 (macOS) |
-| Kiro CLI v3 com `--no-interactive` | | **não suportado**: o Kiro não executa hooks nesse modo |
-| Kiro IDE | | **não suportado**: o hook do IDE não recebe o comando |
 | Gemini CLI | | **não suportado, por decisão**: o agente do Google que o Iron Brake cobre é o Antigravity CLI |
 
 ## Instalar em mais de um agente
@@ -25,7 +24,7 @@ Um agente só é listado como **suportado** depois de verificado com o agente re
 
 ## Particularidades
 
-**Kiro.** O `iron init` grava o hook nos dois formatos: dentro do agente (`.kiro/agents/`, o v2 só lê assim) e em `.kiro/hooks/iron-brake.json` (v3). Se a pasta não tem `kiro_default.json`, ele cria um mínimo, que **substitui o agente padrão do Kiro nessa pasta**; agentes que já existem recebem o hook sem perder o resto. O Kiro não entende "perguntar": o Iron Brake mostra a própria janela e, sem janela, bloqueia.
+**Kiro.** O `iron init` grava o hook nos dois formatos: dentro do agente (`.kiro/agents/`, o v2 só lê assim) e em `.kiro/hooks/iron-brake.json` (v3). Se a pasta não tem `kiro_default.json`, ele cria um mínimo, que **substitui o agente padrão do Kiro nessa pasta**; agentes que já existem recebem o hook sem perder o resto. O Kiro não entende "perguntar": o Iron Brake mostra a própria janela e, sem janela, bloqueia. No Kiro CLI v3 não interativo e no Kiro IDE o hook roda (versões antigas, como a 2.26.1, não executavam hooks no v3 com `--no-interactive`: o `iron watch` acusa). O IDE só roda os hooks do projeto depois de você **confiar na pasta**; sem confiar, ele desativa o hook e nem cria o terminal, então nenhum comando passa sem o Iron Brake. O `iron watch` não lê as sessões do IDE.
 
 **Antigravity.** O `iron init` grava o conjunto `iron-brake` em `.agents/hooks.json` do projeto. O agente só roda o hook de uma pasta em que você confiou e **ignora em silêncio um `hooks.json` com JSON inválido**: o `iron doctor --agent=antigravity` confere isso. O Iron Brake nunca usa o "ask" do Antigravity: pergunta na própria janela e, sem janela, bloqueia.
 

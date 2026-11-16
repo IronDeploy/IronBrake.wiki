@@ -45,7 +45,7 @@ Os outros agentes (Kiro, Antigravity, Codex, Copilot e Cursor) foram verificados
 | Codex | o hook só roda depois de confiado (por hash), e o `codex exec` não avisa quando não está |
 | Copilot | o `copilot -p` pula os hooks em pasta não confiada, sem perguntar; só lê `.github/hooks` da raiz do repositório; o padrão de 30 s libera o comando |
 | Cursor | sem `failClosed: true` o comando executa quando o hook falha; um `.cursor/hooks.json` fora do git some com `git clean -fdx`; sem `iron watch` |
-| Kiro | v3 com `--no-interactive` e o Kiro IDE não executam o hook; o Iron Brake não é chamado nesses modos |
+| Kiro | o IDE só roda o hook depois de você confiar na pasta (sem confiar, nem executa comandos); versões antigas do v3 com `--no-interactive` não executavam o hook; o `iron watch` não lê as sessões do IDE |
 
 Cada limite, com o que foi provado: [doc/known-issues.md](https://github.com/IronDeploy/IronBrake/blob/main/doc/known-issues.md) (seções 19 a 25).
 
