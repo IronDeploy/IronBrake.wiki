@@ -14,7 +14,7 @@ Também há uma regra do hook contra o agente extrair a credencial real (`aws co
 
 ## Etiqueta do agente no CloudTrail
 
-O `iron init` define `AWS_SDK_UA_APP_ID` (por exemplo `iron-claude`). O CloudTrail passa a mostrar `app/iron-claude` nas chamadas do agente, o que permite separar o que foi o agente do que foi uma pessoa. O `iron doctor` (teste 8) informa se a etiqueta está gravada.
+O `iron init` define `AWS_SDK_UA_APP_ID` (por exemplo `iron-claude`) onde o agente tem um arquivo de configuração para isso. No Copilot e no Cursor não há onde gravá-la por projeto: o `init` só mostra o `export AWS_SDK_UA_APP_ID=iron-copilot` (ou `iron-cursor`) para fazer no terminal antes de abrir o agente, e o agente repassa o ambiente aos comandos. O CloudTrail passa a mostrar `app/iron-claude` nas chamadas do agente, o que permite separar o que foi o agente do que foi uma pessoa. O `iron doctor` (teste 8) informa se a etiqueta está gravada.
 
 ## iron aws-alerts
 

@@ -32,11 +32,18 @@ OK     9/9  versão
 | 7 | cruza as sessões do agente com o log: falha se algum comando rodou sem decisão |
 | 8 | só informa se a etiqueta da AWS está gravada |
 
-Para outro agente: `iron doctor --agent=kiro` (também `codex`, `antigravity`).
+Para outro agente: `iron doctor --agent=kiro` (também `antigravity`, `codex`, `copilot` e `cursor`). Cada agente troca alguns testes pelos que importam nele:
+
+| Agente | Testes específicos |
+|---|---|
+| Codex | a pasta e o hook estão **confiados** (sem isso o hook não roda, e o `codex exec` não avisa) |
+| Copilot | o prazo gravado (o padrão de 30 s libera o comando) e a pasta em `trustedFolders` (sem isso o `copilot -p` pula o hook) |
+| Cursor | o prazo gravado e o **`failClosed: true`** (sem ele, falha ou prazo estourado libera o comando) |
+| Antigravity | o JSON do `hooks.json` é válido (senão o agente o ignora em silêncio) |
 
 ## iron status
 
-Mostra, por agente, se o hook está instalado nesta pasta, com que versão ele foi verificado, a última decisão registrada e os avisos (hook não confiado no Codex, `hooks.json` inválido no Antigravity, programa que não existe...).
+Mostra, por agente (Claude Code, Kiro, Antigravity, Codex, Copilot e Cursor), se o hook está instalado nesta pasta, com que versão ele foi verificado, a última decisão registrada e os avisos (hook não confiado no Codex, pasta não confiada no Copilot, Cursor sem `failClosed`, `hooks.json` inválido no Antigravity, programa que não existe...). Um aviso que começa com "NÃO PROTEGE" marca o agente como sem proteção nesta pasta.
 
 ## iron watch
 
@@ -45,9 +52,9 @@ O hook decide antes do comando, mas não sabe se **deixou de rodar** (agente que
 ```bash
 iron watch                       # acompanha esta pasta e avisa na hora (--notify para notificação)
 iron watch --once                # confere a última hora e sai com código 1 se houver lacuna
-iron watch --agent=codex --once  # também: antigravity, kiro (o padrão é claude)
+iron watch --agent=codex --once  # também: antigravity, kiro, copilot (o padrão é claude)
 ```
 
-Kiro, Antigravity e Codex guardam as sessões de todos os projetos numa pasta só: o `iron watch` confere apenas os comandos da pasta atual.
+Kiro, Antigravity, Codex e Copilot guardam as sessões de todos os projetos numa pasta só: o `iron watch` confere apenas os comandos da pasta atual. O Cursor ainda não tem `iron watch`: o transcript dele não traz hora por chamada, então não dá para cruzar com o log.
 
 Se você instalou o hook com o agente aberto, reinicie a sessão. Detalhes e limites: [doc/watch.md](https://github.com/IronDeploy/IronBrake/blob/main/doc/watch.md).

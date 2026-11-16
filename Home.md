@@ -15,7 +15,7 @@ iron doctor    # confere se está protegendo
 |---|---|
 | Instalar e conferir a instalação | [Instalação](Instalacao) |
 | Ver o que ele libera, pergunta e bloqueia | [O que ele bloqueia](O-que-ele-bloqueia) |
-| Usar com Claude Code, Kiro, Antigravity ou Codex | [Agentes suportados](Agentes-suportados) |
+| Usar com Claude Code, Kiro, Antigravity, Codex, Copilot ou Cursor | [Agentes suportados](Agentes-suportados) |
 | Declarar meus ambientes de produção | [Política do projeto](Politica-do-projeto) |
 | Conferir se o hook está mesmo protegendo | [Doctor, Status e Watch](Doctor-Status-e-Watch) |
 | Tirar credenciais do alcance do agente | [Iron Shield](Iron-Shield) |

@@ -6,7 +6,7 @@
 curl -fsSL https://github.com/IronDeploy/IronBrake/releases/latest/download/install.sh | sh
 ```
 
-O script descobre o sistema, baixa o binário, **confere o SHA-256** e instala em `~/.local/bin/iron`, sem `sudo`.
+O script descobre o sistema, baixa o binário, **confere o SHA-256** e instala em `~/.local/bin/iron`, sem `sudo`. Foi verificado no macOS e no Linux (Ubuntu, Debian e Alpine, em arm64 e amd64).
 
 | Situação | O que fazer |
 |---|---|
@@ -16,7 +16,7 @@ O script descobre o sistema, baixa o binário, **confere o SHA-256** e instala e
 
 ## Windows
 
-Baixe `iron_windows_amd64.exe` (ou `arm64`) na página de releases. O `install.sh` não roda no Windows. O Windows compila e passa nos testes automatizados, mas ainda não foi validado numa máquina real.
+Baixe `iron_windows_amd64.exe` (ou `arm64`) na página de releases. O `install.sh` não roda no Windows. O Windows foi validado numa máquina real (Windows 11 ARM64): os testes passam, e o `iron init`, o `iron doctor` e o `iron hook` funcionam com o `iron.exe` compilado lá, com o Claude Code real. A versão x64 compila e passa no CI. Veja [Limites conhecidos](Limites-conhecidos).
 
 ## Com Go
 
@@ -42,7 +42,7 @@ Nesse modo o instalador não instala nada se o atestado não bater. Detalhes em 
 ```bash
 cd seu-projeto
 iron init                    # Claude Code (e pergunta pelos outros agentes que achar)
-iron init --agent=kiro,codex # agentes específicos
+iron init --agent=kiro,codex # agentes específicos (claude, kiro, antigravity, codex, copilot, cursor)
 iron init --agent=all        # todos os detectados
 iron init --harden           # também bloqueia a leitura de credenciais (Claude)
 iron doctor                  # confere

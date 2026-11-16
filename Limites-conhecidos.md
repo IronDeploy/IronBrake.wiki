@@ -4,7 +4,7 @@ Leia antes de confiar. A lista completa, com cada caso verificado, está em [doc
 
 ## Escopo
 
-- Só enxerga comandos de terminal (a ferramenta Bash do Claude Code; no Kiro, a de shell). Arquivos editados, chamadas de MCP e APIs não passam por ele.
+- Só enxerga comandos de terminal (a ferramenta Bash do Claude Code; no Kiro, a de shell; no Copilot, `bash` e `powershell`; no Cursor, o shell). Arquivos editados, chamadas de MCP e APIs não passam por ele.
 - **Não substitui permissões mínimas.** Se a credencial do agente pode apagar o banco de produção, o banco está em risco. O Iron Brake é uma camada a mais, não a principal.
 
 ## O que escapa da análise
@@ -33,8 +33,21 @@ Exigindo esforço deliberado, escapam:
 | Plataforma | Estado |
 |---|---|
 | macOS | janela de confirmação com o motivo do bloqueio |
-| Linux | a pergunta aparece pelo agente, sem o motivo antes da decisão |
-| Windows | compila e passa nos testes automatizados, **não validado numa máquina real** |
+| Linux | a mesma janela, com o `zenity` (`/usr/bin/zenity`) e uma sessão gráfica (X11 ou Wayland); verificada com cliques de uma pessoa no GNOME e no KDE e com o Claude Code real. Sem tela (SSH, nuvem) ou sem o `zenity`, a pergunta aparece pelo agente, sem o motivo antes da decisão. NixOS (sem `/usr/bin/zenity`) não foi verificado |
+| Windows | a mesma janela (PowerShell); validado numa máquina real (Windows 11 ARM64) com o Claude Code, nas ferramentas `Bash` e `PowerShell` |
+
+Os outros agentes (Kiro, Antigravity, Codex, Copilot e Cursor) foram verificados no macOS; Linux e Windows com eles não foram.
+
+## Limites de cada agente
+
+| Agente | O que importa saber |
+|---|---|
+| Codex | o hook só roda depois de confiado (por hash), e o `codex exec` não avisa quando não está |
+| Copilot | o `copilot -p` pula os hooks em pasta não confiada, sem perguntar; só lê `.github/hooks` da raiz do repositório; o padrão de 30 s libera o comando |
+| Cursor | sem `failClosed: true` o comando executa quando o hook falha; um `.cursor/hooks.json` fora do git some com `git clean -fdx`; sem `iron watch` |
+| Kiro | v3 com `--no-interactive` e o Kiro IDE não executam o hook; o Iron Brake não é chamado nesses modos |
+
+Cada limite, com o que foi provado: [doc/known-issues.md](https://github.com/IronDeploy/IronBrake/blob/main/doc/known-issues.md) (seções 19 a 25).
 
 ## Não é defesa contra quem tenta burlar
 
